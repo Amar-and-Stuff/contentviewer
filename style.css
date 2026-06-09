@@ -1,0 +1,184 @@
+html, body {
+    margin: 0px;
+    padding: 0px;
+    height: 100%;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+#body-container {
+    display: flex;
+    flex-direction: row;
+    height: 100%;
+    width: 100%;
+}
+
+.container-child {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#content-viewer-container {
+    background-color: rgb(196, 196, 196);
+    flex: 2;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+#toolbar {
+    background-color: #333;
+    width: 90%;
+    max-width: 750px;
+    padding: 10px 0;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    z-index: 10;
+}
+
+#toolbar button {
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 1000;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+#toolbar button:disabled {
+    background-color: #888;
+    cursor: not-allowed;
+}
+
+#zoom-display {
+    color: white;
+    align-self: center;
+}
+
+#document-picker-container {
+    background-color: rgb(182, 182, 182);
+    flex: 1;
+}
+
+#content-viewer {
+    border: 2px dashed blueviolet;
+    height: 80vh;
+    width: 90%;
+    max-width: 750px;
+    overflow-y: auto; 
+    overflow-x: auto;
+    background-color: rgb(255, 255, 255); 
+    padding: 10px;
+    box-sizing: border-box;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#content-viewer:active {
+    cursor: grabbing;
+}
+
+#content-viewer canvas {
+    display: block;
+    margin: 10px auto;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+    pointer-events: none; 
+}
+
+
+
+#content-viewer-container {
+    background-color: #fcfbfa; 
+}
+#toolbar {
+    background-color: #2e3830; /* Deep muted Forest Sage Green */
+}
+#toolbar button {
+    background-color: #c8a27c; /* Warm Sand gold */
+    color: #2e3830;
+}
+#toolbar button:hover {
+    background-color: #bfa38a;
+}
+#toolbar button:disabled {
+    background-color: #424e45;
+    color: #718376;
+}
+#document-picker-container {
+    background-color: #f4f1eb; /* Warm tint grey */
+    border-left: 1px solid #e6e1da;
+}
+#content-viewer {
+    background-color: #efece6; /* Creamy linen canvas backdrop */
+    border: 1px solid #dbd6cd;
+}
+
+
+#content-viewer-container {
+    background-color: #1a1a1a; 
+}
+#toolbar {
+    background-color: #2d2d2d;
+    border-bottom: 1px solid #3d3d3d;
+}
+#toolbar button {
+    background-color: #4f46e5; /* Deep Indigo accent */
+}
+#toolbar button:hover {
+    background-color: #4338ca;
+}
+#toolbar button:disabled {
+    background-color: #3a3a3a;
+    color: #666;
+}
+#document-picker-container {
+    background-color: #242424;
+    color: #e0e0e0;
+    border-left: 1px solid #333;
+}
+#content-viewer {
+    background-color: #121212; /* Dark pit backdrop */
+    border: 1px solid #333;
+}
+#content-viewer canvas {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); /* Stronger shadow contrast for dark mode */
+}
+
+
+
+#content-viewer-container {
+    background-color: #f8fafc; /* Ultra-light workspace canvas frame */
+}
+#toolbar {
+    background-color: #0f172a; /* Deep Obsidian / Dark Slate */
+    border-bottom: 1px solid #1e293b;
+}
+#toolbar button {
+    background-color: #3b82f6; /* Clean, professional corporate blue */
+    color: #ffffff;
+}
+#toolbar button:hover {
+    background-color: #2563eb; /* Vibrant dark blue accent */
+}
+#toolbar button:disabled {
+    background-color: #475569; /* Soft matte charcoal for disabled state */
+    color: #94a3b8;
+}
+#document-picker-container {
+    background-color: #f1f5f9; /* Matte light gray sidebar contrast */
+    color: #1e293b;            /* Deep graphite text color */
+    border-left: 1px solid #e2e8f0;
+}
+#content-viewer {
+    background-color: #e2e8f0; /* Balanced mid-gray backdrop so your white pages pop */
+    border: 1px solid #cbd5e1;
+}
+#content-viewer canvas {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.05); /* Premium soft drop shadow */
+}
