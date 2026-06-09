@@ -5,6 +5,7 @@ html, body {
     overflow: hidden;
     font-family: Arial, sans-serif;
 }
+
 #body-container {
     display: flex;
     flex-direction: row;
@@ -12,72 +13,74 @@ html, body {
     width: 100%;
 }
 
+#content-viewer-container {
+    background-color: #f8fafc; /* Obsidian Theme workspace frame */
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column; /* Stacks navigation bar over the workspace child */
+}
+
+/* --- NEW: Navigation Bar Styling --- */
+#nav-tabs {
+    background-color: #0f172a; /* Deep Obsidian Slate */
+    width: 750px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 10px 0 0 0; /* Leaves breathing room at bottom border */
+    border-bottom: 2px solid #1e293b;
+    z-index: 15;
+}
+
+.nav-tab {
+    background-color: transparent;
+    color: #94a3b8; /* Muted gray text */
+    border: none;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 6px 6px 0 0; /* Classic tab shapes */
+    transition: all 0.2s ease;
+}
+
+.nav-tab:hover {
+    color: #f8fafc;
+    background-color: #1e293b;
+}
+
+/* Active tab style highlight rules */
+.nav-tab.active {
+    color: #ffffff;
+    background-color: #3b82f6; /* Clean corporate blue highlight */
+}
+
 .container-child {
-    height: 100%;
+    flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-}
-
-#content-viewer-container {
-    background-color: rgb(196, 196, 196);
-    flex: 2;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-}
-
-#toolbar {
-    background-color: #333;
-    width: 90%;
-    max-width: 750px;
-    padding: 10px 0;
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    z-index: 10;
-}
-
-#toolbar button {
-    background-color: #4caf50;
-    color: white;
-    border: none;
-    padding: 8px 16px;
-    font-size: 14px;
-    font-weight: 1000;
-    cursor: pointer;
-    border-radius: 4px;
-}
-
-#toolbar button:disabled {
-    background-color: #888;
-    cursor: not-allowed;
-}
-
-#zoom-display {
-    color: white;
-    align-self: center;
-}
-
-#document-picker-container {
-    background-color: rgb(182, 182, 182);
-    flex: 1;
+    padding: 20px 0;
+    overflow: hidden;
 }
 
 #content-viewer {
-    border: 2px dashed blueviolet;
-    height: 80vh;
+    background-color: #e2e8f0; /* Backdrop contrast layer */
+    border: 1px solid #cbd5e1;
+    border-bottom: none; /* Melds directly into top of toolbar container */
+    height: 70vh;
     width: 90%;
     max-width: 750px;
     overflow-y: auto; 
     overflow-x: auto;
-    background-color: rgb(255, 255, 255); 
-    padding: 10px;
+    padding: 20px;
     box-sizing: border-box;
     cursor: grab;
     user-select: none;
     -webkit-user-select: none;
+    border-radius: 8px 8px 0 0;
 }
 
 #content-viewer:active {
@@ -86,21 +89,62 @@ html, body {
 
 #content-viewer canvas {
     display: block;
-    margin: 10px auto;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+    margin: 15px auto;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.05); 
     pointer-events: none; 
 }
 
+#toolbar {
+    background-color: #0f172a; /* Deep Obsidian Match */
+    width: 90%;
+    max-width: 750px;
+    padding: 12px 0;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    z-index: 10;
+    box-sizing: border-box;
+    border-radius: 0 0 8px 8px;
+}
+
+#toolbar button {
+    background-color: #3b82f6; 
+    color: white;
+    border: none;
+    padding: 6px 18px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background 0.15s ease;
+}
+
+#toolbar button:hover {
+    background-color: #2563eb;
+}
+
+#toolbar button:disabled {
+    background-color: #475569;
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+#zoom-display {
+    color: #f8fafc;
+    align-self: center;
+    font-size: 13px;
+    font-weight: 500;
+}
 
 
-#content-viewer-container {
+/* #content-viewer-container {
     background-color: #fcfbfa; 
 }
 #toolbar {
-    background-color: #2e3830; /* Deep muted Forest Sage Green */
+    background-color: #2e3830; 
 }
 #toolbar button {
-    background-color: #c8a27c; /* Warm Sand gold */
+    background-color: #c8a27c; 
     color: #2e3830;
 }
 #toolbar button:hover {
@@ -111,11 +155,11 @@ html, body {
     color: #718376;
 }
 #document-picker-container {
-    background-color: #f4f1eb; /* Warm tint grey */
+    background-color: #f4f1eb; 
     border-left: 1px solid #e6e1da;
 }
 #content-viewer {
-    background-color: #efece6; /* Creamy linen canvas backdrop */
+    background-color: #efece6; 
     border: 1px solid #dbd6cd;
 }
 
@@ -128,7 +172,7 @@ html, body {
     border-bottom: 1px solid #3d3d3d;
 }
 #toolbar button {
-    background-color: #4f46e5; /* Deep Indigo accent */
+    background-color: #4f46e5;
 }
 #toolbar button:hover {
     background-color: #4338ca;
@@ -143,42 +187,42 @@ html, body {
     border-left: 1px solid #333;
 }
 #content-viewer {
-    background-color: #121212; /* Dark pit backdrop */
+    background-color: #121212;
     border: 1px solid #333;
 }
 #content-viewer canvas {
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); /* Stronger shadow contrast for dark mode */
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); 
 }
 
 
 
 #content-viewer-container {
-    background-color: #f8fafc; /* Ultra-light workspace canvas frame */
+    background-color: #f8fafc; 
 }
 #toolbar {
-    background-color: #0f172a; /* Deep Obsidian / Dark Slate */
+    background-color: #0f172a; 
     border-bottom: 1px solid #1e293b;
 }
 #toolbar button {
-    background-color: #3b82f6; /* Clean, professional corporate blue */
+    background-color: #3b82f6; 
     color: #ffffff;
 }
 #toolbar button:hover {
-    background-color: #2563eb; /* Vibrant dark blue accent */
+    background-color: #2563eb;
 }
 #toolbar button:disabled {
-    background-color: #475569; /* Soft matte charcoal for disabled state */
+    background-color: #475569; 
     color: #94a3b8;
 }
 #document-picker-container {
-    background-color: #f1f5f9; /* Matte light gray sidebar contrast */
-    color: #1e293b;            /* Deep graphite text color */
+    background-color: #f1f5f9; 
+    color: #1e293b;            
     border-left: 1px solid #e2e8f0;
 }
 #content-viewer {
-    background-color: #e2e8f0; /* Balanced mid-gray backdrop so your white pages pop */
+    background-color: #e2e8f0; 
     border: 1px solid #cbd5e1;
 }
 #content-viewer canvas {
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.05); /* Premium soft drop shadow */
-}
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.05); 
+}*/
